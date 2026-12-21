@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import logging
 from pathlib import Path
 from unittest.mock import patch
 
@@ -69,6 +70,11 @@ class TestConfigCommand:
             result = runner.invoke(app, ["config"])
         assert "1234567890:ABCdef" not in result.output
         assert "12345678..." in result.output
+
+
+def test_httpx_request_urls_not_logged() -> None:
+    # Telegram request URLs contain the bot token.
+    assert logging.getLogger("httpx").level >= logging.WARNING
 
 
 class TestSendCommand:
