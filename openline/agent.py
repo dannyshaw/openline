@@ -31,7 +31,7 @@ async def send_message(
     """
     options = ClaudeAgentOptions(
         cwd=str(project_dir),
-        permission_mode="bypassPermissions",
+        permission_mode="auto",
         system_prompt=system_prompt,
         setting_sources=["project"],  # loads CLAUDE.md + .mcp.json from cwd
         model=model,
@@ -71,7 +71,7 @@ async def stream_message(
     """
     options = ClaudeAgentOptions(
         cwd=str(project_dir),
-        permission_mode="bypassPermissions",
+        permission_mode="auto",
         system_prompt=system_prompt,
         setting_sources=["project"],
         model=model,
